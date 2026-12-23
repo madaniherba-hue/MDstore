@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madani Business Center</title>
+<meta name="theme-color" content="#0B3BBE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Madani">
+<style>
+html,body{margin:0;height:100%;background:#0B3BBE;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F4F6FA;opacity:0;transition:opacity .25s}
+iframe.on{opacity:1}
+#splash{position:fixed;inset:0;z-index:2;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;background:linear-gradient(160deg,#8E4DFF 0%,#9A62FF 50%,#AA7BFF 100%);transition:opacity .3s}
+#splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 12px 34px rgba(60,10,140,.45)}
+.sp{margin-top:22px!important}
+.sp{width:30px;height:30px;margin:0 auto 14px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#msg{font-size:13px;opacity:.9;max-width:300px;margin:0 auto;line-height:1.5}
+#rl{margin-top:16px;border:0;border-radius:999px;padding:12px 26px;font:600 14px system-ui;background:#FFE08A;color:#4a3800}
+</style>
+</head>
+<body>
+<div id="splash"><div>
+  <img src="icon-192.png" alt="">
+  <div class="sp" id="sp"></div>
+  <p id="msg">Memuat aplikasi…</p>
+  <button id="rl" hidden>Coba lagi</button>
+</div></div>
+<iframe id="app" title="Madani Business Center" allow="clipboard-write; fullscreen"></iframe>
+<script src="config.js"></script>
+<script>
+(function () {
+  var f = document.getElementById('app'), sp = document.getElementById('splash'), msg = document.getElementById('msg'),
+      rl = document.getElementById('rl'), spin = document.getElementById('sp'), t;
+  var url = String(window.APP_URL || '').trim();
+  function show(m, retry, noSpin) { msg.textContent = m; rl.hidden = !retry; spin.style.display = noSpin ? 'none' : 'block'; }
+  function load() {
+    if (!/^(https:\/\/|http:\/\/localhost)/.test(url) || /GANTI/.test(url)) { show('Tautan aplikasi belum diisi. Buka file config.js lalu isi APP_URL dengan tautan /exec dari Apps Script.', false, true); return; }
+    if (!navigator.onLine) { show('Tidak ada koneksi internet. Sambungkan lalu coba lagi.', true, true); return; }
+    show('Memuat aplikasi…', false, false);
+    clearTimeout(t);
+    f.onload = function () { clearTimeout(t); f.classList.add('on'); sp.style.opacity = 0; setTimeout(function () { sp.style.display = 'none'; }, 320); };
+    t = setTimeout(function () { show('Aplikasi lama merespons. Periksa koneksi atau tautan, lalu coba lagi.', true, true); }, 25000);
+    f.src = url;
+  }
+  rl.onclick = function () { sp.style.display = 'grid'; sp.style.opacity = 1; f.classList.remove('on'); f.removeAttribute('src'); load(); };
+  addEventListener('online', function () { if (!f.classList.contains('on')) load(); });
+  load();
+  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+})();
+</script>
+</body>
+</html>
