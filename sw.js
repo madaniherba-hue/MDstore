@@ -1,6 +1,6 @@
 /* Service worker: hanya menyimpan "cangkang" halaman pembungkus (ikon, tampilan awal) agar aplikasi cepat terbuka.
    Isi aplikasi (Apps Script) selalu diambil langsung dari internet, tidak pernah disimpan di sini. */
-const V = 'mbc-shell-v1';
+const V = 'mdstore-shell-v2';
 const ASSETS = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

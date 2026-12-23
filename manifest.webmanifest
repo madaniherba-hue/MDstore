@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Madani Business Center",
-  "short_name": "Madani",
-  "description": "Aplikasi operasional Madani Business Center",
+  "name": "MDstore Business",
+  "short_name": "MDstore",
+  "description": "Aplikasi operasional MDstore Business",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
